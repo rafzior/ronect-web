@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Become a local – Ronect</title>
+  <meta name="description" content="Sign up as a translator or tour guide on Ronect. Set your own rate and get paid directly.">
+  <meta name="theme-color" content="#0d0a09">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg-globe" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="g-body2" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#3a2014"/><stop offset="0.65" stop-color="#170d08"/><stop offset="1" stop-color="#0d0705" stop-opacity="0"/></radialGradient>
+        <radialGradient id="g-halo2" r="50%"><stop offset="0.66" stop-color="#ff8a2a" stop-opacity="0.5"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>
+        <clipPath id="g-clip2"><circle cx="100" cy="100" r="78"/></clipPath>
+      </defs>
+      <circle cx="100" cy="100" r="100" fill="url(#g-halo2)"/>
+      <circle cx="100" cy="100" r="78" fill="url(#g-body2)" stroke="#ff9a45" stroke-opacity="0.8" stroke-width="0.8"/>
+      <g clip-path="url(#g-clip2)" fill="none" stroke="#ffb35c" stroke-opacity="0.35" stroke-width="0.5">
+        <ellipse cx="100" cy="100" rx="78" ry="26"/><ellipse cx="100" cy="100" rx="78" ry="54"/><line x1="22" y1="100" x2="178" y2="100"/>
+        <g class="spin"><ellipse cx="100" cy="100" rx="26" ry="78"/><ellipse cx="100" cy="100" rx="54" ry="78"/><line x1="100" y1="22" x2="100" y2="178"/></g>
+      </g>
+      <g fill="#ffb35c">
+        <circle class="pulse" cx="72" cy="70" r="1.8"/><circle class="pulse" cx="118" cy="62" r="1.5"/><circle class="pulse" cx="134" cy="104" r="1.9"/>
+        <circle class="pulse" cx="88" cy="122" r="1.6"/><circle class="pulse" cx="60" cy="102" r="1.3"/><circle class="pulse" cx="112" cy="142" r="1.4"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <header class="top"><a class="brand" href="./">Ronect</a></header>
+
+    <main id="main" class="join">
+      <h1>Become a local</h1>
+      <p class="lead">Translate for travellers or show them your city. You set your rate and keep all of it, plus every tip.</p>
+
+      <form id="join" class="card form" novalidate>
+        <fieldset>
+          <legend>I want to work as</legend>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="role" value="translator" checked> Translator</label>
+            <label class="choice"><input type="checkbox" name="role" value="guide"> Tour guide</label>
+          </div>
+        </fieldset>
+
+        <label class="field"><span>Your name</span><input name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field"><span>Password <small>(at least 8 characters)</small></span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+
+        <label class="field"><span>Your city</span><select name="city" required><option value="">Choose your city</option></select></label>
+
+        <fieldset>
+          <legend>Languages you speak well</legend>
+          <div class="choices langs" id="langs"></div>
+        </fieldset>
+
+        <div class="row2">
+          <label class="field"><span>Currency</span><select name="currency"></select></label>
+          <label class="field"><span>You earn per hour</span><input name="rate" type="number" inputmode="decimal" min="5" max="1000" step="1" value="20" required></label>
+        </div>
+        <p class="hint">Travellers see one all-inclusive price that adds Ronect's commission and payment costs on top. You keep your full rate plus all tips.</p>
+
+        <label class="check"><input type="checkbox" name="adult" required><span>I am 18 or older.</span></label>
+        <label class="check"><input type="checkbox" name="terms" required><span>I agree to the <a href="legal.html#terms" target="_blank">Terms</a> and have read the <a href="legal.html#privacy" target="_blank">Privacy Policy</a>.</span></label>
+        <label class="check"><input type="checkbox" name="news"><span>Send me occasional Ronect news (optional).</span></label>
+
+        <p class="error" id="err" role="alert" hidden></p>
+        <button class="btn" type="submit" id="submit">Create my account</button>
+      </form>
+
+      <section class="card done" id="done" hidden tabindex="-1" aria-labelledby="done-title">
+        <h2 id="done-title">Welcome to Ronect!</h2>
+        <p id="done-text">Your account and local profile are created.</p>
+        <p><strong>Two steps left, in the Ronect app:</strong></p>
+        <ol>
+          <li><strong>Verify your ID</strong>: a quick photo of your ID and a selfie, handled securely by Stripe.</li>
+          <li><strong>Set up payouts</strong> so you get paid directly to your bank.</li>
+        </ol>
+        <p>Download the app, sign in with the same email and password, and open <em>Become a local</em>. Your profile goes live as soon as both steps are done.</p>
+      </section>
+    </main>
+
+    <footer><p><a href="./">← Back to Ronect</a> · <a href="legal.html#privacy">Privacy</a> · <a href="mailto:support@ronect.global">support@ronect.global</a></p></footer>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/join.js"></script>
+</body>
+</html>
