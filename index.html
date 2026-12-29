@@ -14,8 +14,9 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
+  <noscript><style>.intro { display: none; } .has-intro .wrap { opacity: 1; visibility: visible; } .has-intro .bg-globe { width: min(1100px, 150vw); top: 46vh; opacity: 0.32; }</style></noscript>
 </head>
-<body>
+<body class="has-intro">
   <a class="skip" href="#main">Skip to content</a>
   <div class="bg-globe" aria-hidden="true">
     <svg viewBox="0 0 200 200">
@@ -35,6 +36,13 @@
         <circle class="pulse" cx="88" cy="122" r="1.6"/><circle class="pulse" cx="60" cy="102" r="1.3"/><circle class="pulse" cx="112" cy="142" r="1.4"/>
       </g>
     </svg>
+  </div>
+  <div class="intro" id="intro">
+    <button type="button" id="enter" aria-label="Enter the Ronect website">
+      <span class="hit" aria-hidden="true"></span>
+      <span class="name" aria-hidden="true">RONECT</span>
+      <span class="tap" aria-hidden="true">Tap to enter</span>
+    </button>
   </div>
   <div class="wrap">
     <header class="top">
@@ -106,6 +114,22 @@
     </footer>
   </div>
   <script>
+    // Intro: the page opens on the globe and the name; tapping either reveals the site and the globe moves behind it.
+    (function () {
+      var b = document.body, wrap = document.querySelector('.wrap'), btn = document.getElementById('enter');
+      if (location.hash) { b.classList.remove('has-intro'); b.classList.add('entered'); return; } // deep links skip the intro
+      wrap.setAttribute('inert', '');
+      function enter(e) {
+        if (b.classList.contains('entered')) return;
+        b.classList.add('entered'); b.classList.remove('has-intro'); wrap.removeAttribute('inert');
+        setTimeout(function () { if (e && e.detail === 0) { var h = document.getElementById('hero-title'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }, 700);
+      }
+      btn.addEventListener('click', enter);
+      document.addEventListener('keydown', function (e) {
+        if (b.classList.contains('entered') || e.target === btn) return;
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); enter({ detail: 0 }); }
+      });
+    })();
     // Store buttons stay inactive until the apps are published.
     document.querySelectorAll('.store[aria-disabled="true"]').forEach(function (a) {
       a.setAttribute('aria-describedby', 'soon');
