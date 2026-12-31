@@ -1,0 +1,1 @@
+import{P as e}from"./index-C8G7w0d4.js";var t=e();function n({checked:e,onChange:n,label:r}){return t.jsx(`button`,{type:`button`,role:`switch`,"aria-checked":e,"aria-label":r,className:`switch`,onClick:()=>n(!e)})}export{n as t};
