@@ -70,7 +70,7 @@
       .then(function (s) {
         var token = s && s.access_token, uid = s && s.user && s.user.id;
         if (!token || !uid) return 'confirm'; // email confirmation is switched on: profile is finished in the app
-        var profile = { id: uid, display_name: name, roles: roles, languages: langs, interests: acts.concat(other), city: city[0], country: city[1], lat: city[2], lng: city[3],
+        var profile = { id: uid, display_name: name, roles: roles, languages: langs, interests: acts.concat(other), gender: (form.querySelector('input[name=gender]:checked') || {}).value || null, meet_pref: (form.querySelector('input[name=meet]:checked') || {}).value || 'everyone', city: city[0], country: city[1], lat: city[2], lng: city[3],
           rate_minor: Math.round(rate * 100), currency: form.currency.value, timezone: tz || null };
         var consents = [['terms', true], ['privacy', true], ['age_18', true], ['marketing', form.news.checked]].map(function (k) {
           return { user_id: uid, kind: k[0], granted: k[1], version: C.policyVersion };

@@ -46,6 +46,24 @@
           <label class="field" style="margin-top:12px"><span>Something else? <small>(optional)</small></span><input name="otherActs" maxlength="160" placeholder="Cooking class, surfing, karaoke"></label>
         </fieldset>
 
+        <fieldset>
+          <legend>Who you meet</legend>
+          <p class="hint" style="margin-top:0">I am <small>(optional)</small></p>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="gender" value="woman"> Woman</label>
+            <label class="choice"><input type="radio" name="gender" value="man"> Man</label>
+            <label class="choice"><input type="radio" name="gender" value="nonbinary"> Non-binary</label>
+            <label class="choice"><input type="radio" name="gender" value="" checked> Prefer not to say</label>
+          </div>
+          <p class="hint">I'd like to meet</p>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="meet" value="everyone" checked> Everyone</label>
+            <label class="choice"><input type="radio" name="meet" value="women"> Women only</label>
+            <label class="choice"><input type="radio" name="meet" value="men"> Men only</label>
+          </div>
+          <p class="hint">Only travellers who match see and can book you. Travellers who haven't said their gender won't see locals who meet only women or only men.</p>
+        </fieldset>
+
         <div class="row2">
           <label class="field"><span>Currency</span><select name="currency"></select></label>
           <label class="field"><span>You earn per hour</span><input name="rate" type="number" inputmode="decimal" min="5" max="1000" step="1" value="20" required></label>
