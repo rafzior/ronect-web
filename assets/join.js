@@ -19,6 +19,16 @@
     var i = document.createElement('input'); i.type = 'checkbox'; i.name = 'lang'; i.value = l[1].split(' · ')[0]; if (l[0] === 'EN') i.checked = true;
     lab.appendChild(i); lab.appendChild(document.createTextNode(' ' + l[1])); box.appendChild(lab);
   });
+  // Same ids as the app's questionnaire (src/lib/activities.ts), so the app can show and translate them.
+  var ACTS = [['museum', 'Museums'], ['cinema', 'Cinema'], ['gym', 'Gym & fitness'], ['picnic', 'Picnic'], ['shopping', 'Shopping'], ['food', 'Food & restaurants'],
+    ['coffee', 'Coffee & cafés'], ['nightlife', 'Nightlife'], ['sightseeing', 'Sightseeing'], ['nature', 'Nature & hiking'], ['beach', 'Beach'],
+    ['music', 'Music & concerts'], ['sports', 'Sports events'], ['art', 'Art & galleries'], ['markets', 'Markets'], ['business', 'Business meetings']];
+  var actBox = document.getElementById('acts');
+  ACTS.forEach(function (a) {
+    var lab = document.createElement('label'); lab.className = 'choice';
+    var i = document.createElement('input'); i.type = 'checkbox'; i.name = 'act'; i.value = a[0];
+    lab.appendChild(i); lab.appendChild(document.createTextNode(' ' + a[1])); actBox.appendChild(lab);
+  });
   Object.keys(C.currencies).forEach(function (c) {
     var o = document.createElement('option'); o.textContent = c; if (c === 'EUR') o.selected = true; form.currency.appendChild(o);
   });
@@ -37,6 +47,8 @@
     e.preventDefault(); err.hidden = true;
     var roles = [].slice.call(form.querySelectorAll('input[name=role]:checked')).map(function (i) { return i.value; });
     var langs = [].slice.call(form.querySelectorAll('input[name=lang]:checked')).map(function (i) { return i.value; });
+    var acts = [].slice.call(form.querySelectorAll('input[name=act]:checked')).map(function (i) { return i.value; });
+    var other = form.otherActs.value.split(',').map(function (x) { return x.trim().slice(0, 40); }).filter(Boolean).slice(0, 4);
     var name = form.name.value.trim(), email = form.email.value.trim(), pw = form.password.value;
     var city = C.cities.find(function (c) { return c[0] === citySel.value; });
     var rate = Number(form.rate.value), lim = limits();
@@ -47,6 +59,7 @@
     if (!city) return fail('Please choose your city.', citySel);
     if (!langs.length) return fail('Choose at least one language you speak.', box.querySelector('input'));
     if (roles.indexOf('translator') >= 0 && langs.length < 2) return fail('Translators need at least two languages.', box.querySelector('input'));
+    if (!acts.length && !other.length) return fail('Pick at least one activity you would like to do with travellers.', actBox.querySelector('input'));
     if (!(rate >= lim[0] && rate <= lim[1])) return fail('Your rate must be between ' + lim[0] + ' and ' + lim[1] + ' ' + form.currency.value + '.', form.rate);
     if (!form.adult.checked) return fail('You must be 18 or older to join Ronect.', form.adult);
     if (!form.terms.checked) return fail('Please agree to the Terms to continue.', form.terms);
@@ -57,7 +70,7 @@
       .then(function (s) {
         var token = s && s.access_token, uid = s && s.user && s.user.id;
         if (!token || !uid) return 'confirm'; // email confirmation is switched on: profile is finished in the app
-        var profile = { id: uid, display_name: name, roles: roles, languages: langs, city: city[0], country: city[1], lat: city[2], lng: city[3],
+        var profile = { id: uid, display_name: name, roles: roles, languages: langs, interests: acts.concat(other), city: city[0], country: city[1], lat: city[2], lng: city[3],
           rate_minor: Math.round(rate * 100), currency: form.currency.value, timezone: tz || null };
         var consents = [['terms', true], ['privacy', true], ['age_18', true], ['marketing', form.news.checked]].map(function (k) {
           return { user_id: uid, kind: k[0], granted: k[1], version: C.policyVersion };
