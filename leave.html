@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leave the waitlist – Ronect</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0d0a09">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top"><a class="brand" href="./">Ronect</a></header>
+    <main id="main" class="join">
+      <h1 id="title" tabindex="-1">Leave the waitlist?</h1>
+      <p class="lead" id="text" role="status">We'll delete your email address from the list. You won't hear about the launch.</p>
+      <button class="btn" type="button" id="go">Take me off the list</button>
+    </main>
+    <footer><p><a href="./">← Back to Ronect</a> · <a href="legal.html#privacy">Privacy</a> · <a href="mailto:privacy@ronect.global">privacy@ronect.global</a></p></footer>
+  </div>
+  <script src="assets/config.js"></script>
+  <script>
+    (function () {
+      var id = location.hash.slice(1), go = document.getElementById('go'), text = document.getElementById('text'), title = document.getElementById('title');
+      if (!/^[0-9a-f-]{36}$/i.test(id)) { go.hidden = true; title.textContent = 'This link is incomplete'; text.textContent = 'Open the link in your Ronect email again, or write to privacy@ronect.global.'; return; }
+      go.addEventListener('click', function () {
+        go.disabled = true;
+        fetch(window.RONECT.supabaseUrl + '/functions/v1/waitlist', { method: 'POST', headers: { apikey: window.RONECT.anonKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ leave: id }) })
+          .then(function (r) { if (!r.ok) throw 0; go.hidden = true; title.textContent = "You're off the list"; text.textContent = 'Your email address is deleted. You can join again any time.'; title.focus(); })
+          .catch(function () { go.disabled = false; text.textContent = "That didn't go through. Please try again, or write to privacy@ronect.global."; });
+      });
+    })();
+  </script>
+</body>
+</html>

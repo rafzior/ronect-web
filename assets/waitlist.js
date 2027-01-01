@@ -1,4 +1,4 @@
-// Launch countdown and waitlist form on the home page. The public key can only add a row; it cannot read the list.
+// Launch countdown and waitlist form on the home page. The waitlist function saves the address and sends one confirmation email.
 (function () {
   var C = window.RONECT, $ = function (i) { return document.getElementById(i); };
 
@@ -23,16 +23,16 @@
     var v = email.value.trim().toLowerCase();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return fail('Please enter a valid email address.');
     btn.disabled = true; btn.textContent = 'Adding you…';
-    fetch(C.supabaseUrl + '/rest/v1/waitlist', {
+    fetch(C.supabaseUrl + '/functions/v1/waitlist', {
       method: 'POST',
-      headers: { apikey: C.anonKey, Authorization: 'Bearer ' + C.anonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      headers: { apikey: C.anonKey, 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: v, role: form.elements.role.value })
     }).then(function (r) {
-      if (!r.ok && r.status !== 409) throw new Error(r.status); // 409: already on the list, which is fine
-      form.hidden = true; var ok = $('wait-ok'); ok.hidden = false; ok.textContent = "You're on the list. We'll email you when Ronect launches."; ok.focus();
-    }).catch(function () {
+      if (!r.ok) throw r.status;
+      form.hidden = true; var ok = $('wait-ok'); ok.hidden = false; ok.textContent = "You're on the list. If this is your first time joining, a confirmation email is on its way."; ok.focus();
+    }).catch(function (s) {
       btn.disabled = false; btn.textContent = 'Join the waitlist';
-      fail("That didn't go through. Check your connection and try again.");
+      fail(s === 400 ? 'Please enter a valid email address.' : s === 429 ? 'Too many tries. Please wait a few minutes.' : "That didn't go through. Check your connection and try again.");
     });
   });
 })();
