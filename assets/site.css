@@ -171,3 +171,23 @@ footer a { color: var(--muted); display: inline-block; padding: 8px 2px; }
 
 /* Wide tables scroll on their own on small phones, not the whole page */
 @media (max-width: 520px) { .legal table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+
+/* Launch countdown and waitlist (home page) */
+.wait { margin: 0 auto 34px; max-width: 580px; scroll-margin-top: 20px; }
+.wait h2 { font-size: 1.35rem; margin: 0 0 14px; }
+.count { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 440px; margin: 0 auto; }
+.count b { display: block; font-size: clamp(2.2rem, 9vw, 3.4rem); line-height: 1.05; font-weight: 800; color: var(--accent-2); font-variant-numeric: tabular-nums; }
+.count span { color: var(--muted); font-size: 0.9rem; }
+.when { margin: 10px 0 20px; font-weight: 600; }
+.bar { display: flex; gap: 8px; padding: 6px; border-radius: 18px; background: #1d1512; border: 1px solid rgba(255, 170, 90, 0.5); }
+.bar:focus-within { border-color: var(--accent-2); box-shadow: 0 0 0 2px var(--accent-2); }
+.bar input { flex: 1; min-width: 0; font: inherit; font-size: 1.05rem; color: var(--text); background: none; border: 0; outline: 0; padding: 10px 14px; }
+.bar input::placeholder { color: var(--muted); opacity: 1; }
+.bar .btn { padding: 13px 20px; white-space: nowrap; }
+.who { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+.who .choice { background: rgba(13, 10, 9, 0.6); font-size: 0.95rem; }
+.who input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.wait .error { margin-top: 12px; }
+.note { color: var(--muted); font-size: 0.88rem; margin: 12px 0 0; }
+.ok { margin: 0; padding: 18px; border-radius: 18px; background: #1d1512; border: 1px solid var(--accent); font-weight: 700; }
+@media (max-width: 420px) { .bar { flex-direction: column; } .bar input { min-height: 48px; text-align: center; } }

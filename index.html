@@ -35,6 +35,30 @@
           <h1 id="hero-title">Meet the locals who <span class="glow">know the place.</span></h1>
           <p class="lead">Ronect connects you with verified local tour guides and translators, wherever you travel. Spin the globe, pick a local, and book with one all-inclusive price.</p>
 
+          <section class="wait" id="waitlist" aria-labelledby="wait-title">
+            <h2 id="wait-title">Be there on launch day</h2>
+            <div class="count" id="count" role="timer" hidden>
+              <div><b data-u="d">0</b><span>days</span></div>
+              <div><b data-u="h">0</b><span>hours</span></div>
+              <div><b data-u="m">0</b><span>minutes</span></div>
+              <div><b data-u="s">0</b><span>seconds</span></div>
+            </div>
+            <p class="when" id="when" hidden></p>
+            <form id="wait" novalidate>
+              <div class="bar">
+                <input id="wait-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="Your email" aria-label="Your email" aria-describedby="wait-note wait-err" required>
+                <button class="btn" type="submit">Join the waitlist</button>
+              </div>
+              <div class="who" role="radiogroup" aria-label="I want to join as">
+                <label class="choice"><input type="radio" name="role" value="traveler" checked> I travel</label>
+                <label class="choice"><input type="radio" name="role" value="local"> I'm a local guide or translator</label>
+              </div>
+              <p class="error" id="wait-err" role="alert" hidden></p>
+              <p class="note" id="wait-note">We'll only email you about the Ronect launch. To be removed, write to <a href="mailto:privacy@ronect.global">privacy@ronect.global</a>. <a href="legal.html#privacy">Privacy</a></p>
+            </form>
+            <p class="ok" id="wait-ok" role="status" tabindex="-1" hidden></p>
+          </section>
+
           <div class="stores">
             <!-- When the apps are live: replace href="#" with the store link and remove aria-disabled. -->
             <a class="store" href="#" aria-disabled="true" data-store="ios">
@@ -72,12 +96,6 @@
           <p>The price you see is the price you pay. Tips are optional and never preselected.</p>
         </article>
       </section>
-
-      <section class="local" aria-labelledby="local-title">
-        <h2 id="local-title">Know your city? Become a local.</h2>
-        <p>Show travellers around or translate for them. You set your rate and get paid directly.</p>
-        <a class="btn" href="join.html">Sign up as a local</a>
-      </section>
     </main>
 
     <footer>
@@ -90,7 +108,7 @@
         <a href="legal.html#imprint">Imprint</a>
         <a href="mailto:support@ronect.global">Contact</a>
       </nav>
-      <p>© 2026 Ronect. This website uses no cookies and no tracking.</p>
+      <p>© 2027 Ronect. This website uses no cookies and no tracking.</p>
     </footer>
   </div>
   <script>
@@ -116,6 +134,8 @@
       a.addEventListener('click', function (e) { e.preventDefault(); });
     });
   </script>
+  <script src="assets/config.js"></script>
+  <script src="assets/waitlist.js"></script>
   <script src="assets/globe.js" defer></script>
 </body>
 </html>
